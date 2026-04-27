@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Portfolio — Financial Economist · AI Expert · Product Manager</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --ink: #0f0e17;
+    --paper: #fffef9;
+    --coral: #e8533a;
+    --coral-light: #f7c4b8;
+    --teal: #0a7c6e;
+    --teal-light: #a8e6df;
+    --amber: #d4820a;
+    --amber-light: #fce4a6;
+    --indigo: #2d2b6b;
+    --indigo-light: #c5c4e8;
+    --green: #2e7d4f;
+    --green-light: #b6e8cc;
+    --muted: #6b6a72;
+    --border: #e2e0d8;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    overflow-x: hidden;
+    line-height: 1.7;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1rem 3rem;
+    background: rgba(255,254,249,0.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--indigo);
+  }
+  .nav-logo span { color: var(--coral); }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    text-decoration: none; font-size: 0.85rem; font-weight: 400;
+    color: var(--muted); letter-spacing: 0.06em; text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--coral); }
+  .nav-cta {
+    background: var(--coral); color: #fff;
+    padding: 0.5rem 1.3rem; border-radius: 2rem;
+    text-decoration: none; font-size: 0.85rem; font-weight: 500;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .nav-cta:hover { background: var(--indigo); transform: translateY(-1px); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding-top: 80px;
+    overflow: hidden;
+    position: relative;
+  }
+  .hero-left {
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 5rem 2.5rem 5rem 4rem;
+    position: relative; z-index: 2;
+  }
+  .hero-tags {
+    display: flex; gap: 0.6rem; flex-wrap: wrap; margin-bottom: 2rem;
+  }
+  .tag {
+    font-size: 0.72rem; font-weight: 500; letter-spacing: 0.08em;
+    text-transform: uppercase; padding: 0.3rem 0.85rem; border-radius: 2rem;
+    border: 1.5px solid;
+  }
+  .tag-coral { color: var(--coral); border-color: var(--coral); background: rgba(232,83,58,0.06); }
+  .tag-teal { color: var(--teal); border-color: var(--teal); background: rgba(10,124,110,0.06); }
+  .tag-indigo { color: var(--indigo); border-color: var(--indigo); background: rgba(45,43,107,0.06); }
+
+  .hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3.2rem, 6vw, 5.5rem);
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 1.5rem;
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: var(--coral);
+  }
+  .hero-sub {
+    font-size: 1.05rem; color: var(--muted); max-width: 420px;
+    line-height: 1.75; margin-bottom: 2.5rem;
+  }
+  .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: var(--ink); color: var(--paper);
+    padding: 0.8rem 1.8rem; border-radius: 0.4rem;
+    text-decoration: none; font-weight: 500; font-size: 0.9rem;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .btn-primary:hover { background: var(--coral); transform: translateY(-2px); }
+  .btn-secondary {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: transparent; color: var(--ink);
+    padding: 0.8rem 1.8rem; border-radius: 0.4rem;
+    text-decoration: none; font-weight: 500; font-size: 0.9rem;
+    border: 1.5px solid var(--ink);
+    transition: all 0.2s;
+  }
+  .btn-secondary:hover { border-color: var(--teal); color: var(--teal); }
+
+  /* Hero stats row */
+  .hero-stats {
+    display: flex; gap: 2.5rem; margin-top: 3rem;
+    padding-top: 2rem; border-top: 1px solid var(--border);
+  }
+  .stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.2rem; font-weight: 700; line-height: 1;
+    color: var(--ink);
+  }
+  .stat-num span { color: var(--coral); }
+  .stat-label { font-size: 0.78rem; color: var(--muted); margin-top: 0.2rem; text-transform: uppercase; letter-spacing: 0.05em; }
+
+  /* Hero right — abstract art panel */
+  .hero-right {
+    position: relative; overflow: hidden;
+    background: var(--indigo);
+  }
+  .hero-art {
+    position: absolute; inset: 0;
+    background: var(--indigo);
+  }
+  .circle-1 {
+    position: absolute; width: 520px; height: 520px;
+    border-radius: 50%; background: var(--coral);
+    opacity: 0.18; top: -80px; right: -80px;
+  }
+  .circle-2 {
+    position: absolute; width: 360px; height: 360px;
+    border-radius: 50%; background: var(--teal-light);
+    opacity: 0.22; bottom: 60px; left: -60px;
+  }
+  .circle-3 {
+    position: absolute; width: 200px; height: 200px;
+    border-radius: 50%; background: var(--amber);
+    opacity: 0.3; top: 45%; right: 15%;
+  }
+  .hero-card {
+    position: absolute; bottom: 3rem; right: 2rem; left: 2rem;
+    background: rgba(255,254,249,0.08);
+    border: 1px solid rgba(255,255,255,0.15);
+    backdrop-filter: blur(6px);
+    border-radius: 1rem; padding: 1.5rem;
+    color: #fff;
+  }
+  .hero-card-label {
+    font-size: 0.72rem; text-transform: uppercase;
+    letter-spacing: 0.1em; opacity: 0.65; margin-bottom: 0.8rem;
+  }
+  .hero-card-quote {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem; font-style: italic; line-height: 1.4;
+    opacity: 0.95;
+  }
+  .hero-card-attr {
+    font-size: 0.78rem; opacity: 0.55; margin-top: 0.6rem;
+  }
+
+  /* ── SECTION HELPERS ── */
+  section { padding: 6rem 4rem; }
+  .section-label {
+    font-size: 0.75rem; font-weight: 500; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--coral);
+    margin-bottom: 0.6rem;
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.2rem, 4vw, 3.4rem);
+    font-weight: 700; letter-spacing: -0.02em; line-height: 1.1;
+    color: var(--ink); margin-bottom: 1.2rem;
+  }
+  .section-sub {
+    color: var(--muted); font-size: 1rem;
+    max-width: 520px; line-height: 1.75;
+  }
+  .section-head { margin-bottom: 3.5rem; }
+
+  /* ── ABOUT ── */
+  #about {
+    background: var(--ink); color: var(--paper);
+    display: grid; grid-template-columns: 1fr 1fr; gap: 6rem;
+    align-items: center;
+  }
+  #about .section-title { color: var(--paper); }
+  #about .section-label { color: var(--coral); }
+  .about-text p {
+    font-size: 1.05rem; line-height: 1.85; color: rgba(255,254,249,0.78);
+    margin-bottom: 1.2rem;
+  }
+  .about-right { display: flex; flex-direction: column; gap: 1.5rem; }
+  .about-highlight {
+    border-left: 3px solid var(--coral);
+    padding-left: 1.2rem;
+  }
+  .about-highlight-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.8rem; font-weight: 700; color: var(--coral);
+    line-height: 1;
+  }
+  .about-highlight-text {
+    font-size: 0.9rem; color: rgba(255,254,249,0.65);
+    margin-top: 0.25rem;
+  }
+
+  /* ── SKILLS ── */
+  #skills { background: #f5f3ee; }
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+  }
+  .skill-card {
+    background: var(--paper);
+    border-radius: 1rem;
+    padding: 1.75rem;
+    border: 1px solid var(--border);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .skill-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(0,0,0,0.08); }
+  .skill-icon {
+    width: 44px; height: 44px; border-radius: 0.75rem;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.4rem; margin-bottom: 1rem;
+  }
+  .skill-icon-coral { background: rgba(232,83,58,0.12); }
+  .skill-icon-teal { background: rgba(10,124,110,0.12); }
+  .skill-icon-amber { background: rgba(212,130,10,0.12); }
+  .skill-icon-indigo { background: rgba(45,43,107,0.12); }
+  .skill-card h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.25rem; font-weight: 700; margin-bottom: 0.5rem;
+    color: var(--ink);
+  }
+  .skill-card p { font-size: 0.88rem; color: var(--muted); line-height: 1.7; margin-bottom: 1rem; }
+  .skill-pills { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .pill {
+    font-size: 0.72rem; font-weight: 500;
+    padding: 0.25rem 0.7rem; border-radius: 2rem;
+    border: 1px solid;
+  }
+  .pill-coral { color: var(--coral); border-color: var(--coral-light); background: rgba(232,83,58,0.06); }
+  .pill-teal { color: var(--teal); border-color: var(--teal-light); background: rgba(10,124,110,0.06); }
+  .pill-amber { color: var(--amber); border-color: var(--amber-light); background: rgba(212,130,10,0.06); }
+  .pill-indigo { color: var(--indigo); border-color: var(--indigo-light); background: rgba(45,43,107,0.06); }
+
+  /* ── EXPERIENCE ── */
+  #experience { background: var(--paper); }
+  .timeline { position: relative; padding-left: 2rem; }
+  .timeline::before {
+    content: ''; position: absolute; left: 0; top: 0; bottom: 0;
+    width: 2px; background: var(--border);
+  }
+  .timeline-item {
+    position: relative; padding-bottom: 3rem; padding-left: 2rem;
+  }
+  .timeline-item::before {
+    content: ''; position: absolute; left: -2.45rem; top: 0.35rem;
+    width: 14px; height: 14px; border-radius: 50%;
+    background: var(--paper); border: 2.5px solid var(--coral);
+  }
+  .timeline-item:last-child { padding-bottom: 0; }
+  .timeline-period {
+    font-size: 0.75rem; font-weight: 500; letter-spacing: 0.08em;
+    text-transform: uppercase; color: var(--coral); margin-bottom: 0.4rem;
+  }
+  .timeline-role {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.45rem; font-weight: 700; color: var(--ink);
+    margin-bottom: 0.15rem;
+  }
+  .timeline-org {
+    font-size: 0.9rem; color: var(--teal); font-weight: 500;
+    margin-bottom: 0.75rem;
+  }
+  .timeline-desc {
+    font-size: 0.92rem; color: var(--muted); line-height: 1.75;
+    max-width: 560px; margin-bottom: 0.75rem;
+  }
+  .timeline-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+
+  /* ── PROJECTS ── */
+  #projects { background: var(--indigo); }
+  #projects .section-title { color: #fff; }
+  #projects .section-label { color: var(--coral); }
+  #projects .section-sub { color: rgba(255,255,255,0.6); }
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+  }
+  .project-card {
+    background: rgba(255,254,249,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 1rem;
+    padding: 1.75rem;
+    transition: background 0.2s, transform 0.2s;
+    text-decoration: none; display: block; color: inherit;
+  }
+  .project-card:hover {
+    background: rgba(255,254,249,0.11);
+    transform: translateY(-4px);
+  }
+  .project-badge {
+    display: inline-block;
+    font-size: 0.7rem; font-weight: 500; letter-spacing: 0.08em;
+    text-transform: uppercase; padding: 0.25rem 0.7rem;
+    border-radius: 2rem; margin-bottom: 1rem;
+  }
+  .badge-coral { background: rgba(232,83,58,0.2); color: #f7c4b8; }
+  .badge-teal { background: rgba(10,124,110,0.3); color: var(--teal-light); }
+  .badge-amber { background: rgba(212,130,10,0.25); color: var(--amber-light); }
+  .project-card h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.35rem; font-weight: 700; color: #fff;
+    margin-bottom: 0.6rem; line-height: 1.25;
+  }
+  .project-card p {
+    font-size: 0.88rem; color: rgba(255,255,255,0.6);
+    line-height: 1.7; margin-bottom: 1.2rem;
+  }
+  .project-link {
+    font-size: 0.8rem; color: var(--coral-light);
+    letter-spacing: 0.05em; display: flex; align-items: center; gap: 0.4rem;
+  }
+
+  /* ── CONSULTING ── */
+  #consulting { background: #fffcf5; }
+  .consulting-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem; align-items: start;
+  }
+  .consulting-services { display: flex; flex-direction: column; gap: 1.2rem; }
+  .service-item {
+    display: flex; gap: 1rem; align-items: flex-start;
+    padding: 1.2rem 1.4rem;
+    background: var(--paper); border-radius: 0.75rem;
+    border: 1px solid var(--border);
+  }
+  .service-dot {
+    width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; margin-top: 0.3rem;
+  }
+  .service-item h4 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem; font-weight: 700; margin-bottom: 0.2rem;
+  }
+  .service-item p { font-size: 0.85rem; color: var(--muted); line-height: 1.65; }
+  .consulting-cta {
+    background: var(--ink); color: var(--paper);
+    border-radius: 1rem; padding: 2.5rem;
+    display: flex; flex-direction: column; gap: 1.2rem;
+  }
+  .consulting-cta h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.9rem; font-weight: 700; line-height: 1.2;
+  }
+  .consulting-cta p { font-size: 0.92rem; color: rgba(255,254,249,0.65); line-height: 1.7; }
+
+  /* ── BLOG ── */
+  #blog { background: var(--paper); }
+  .blog-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+  }
+  .blog-card {
+    background: var(--paper);
+    border: 1px solid var(--border); border-radius: 1rem;
+    overflow: hidden; text-decoration: none; color: inherit;
+    transition: transform 0.2s, box-shadow 0.2s;
+    display: block;
+  }
+  .blog-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(0,0,0,0.08); }
+  .blog-card-top {
+    height: 6px;
+  }
+  .blog-body { padding: 1.5rem; }
+  .blog-meta {
+    font-size: 0.75rem; color: var(--muted); text-transform: uppercase;
+    letter-spacing: 0.08em; margin-bottom: 0.75rem;
+  }
+  .blog-card h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.25rem; font-weight: 700; color: var(--ink);
+    margin-bottom: 0.5rem; line-height: 1.3;
+  }
+  .blog-card p { font-size: 0.87rem; color: var(--muted); line-height: 1.7; }
+  .blog-readmore {
+    display: inline-flex; align-items: center; gap: 0.3rem;
+    font-size: 0.8rem; font-weight: 500; color: var(--coral);
+    margin-top: 0.8rem;
+  }
+
+  /* ── CONTACT ── */
+  #contact {
+    background: var(--ink); color: var(--paper);
+    text-align: center; padding: 7rem 4rem;
+  }
+  #contact .section-title { color: var(--paper); }
+  #contact .section-label { color: var(--coral); }
+  .contact-sub { font-size: 1.05rem; color: rgba(255,254,249,0.65); margin-bottom: 3rem; max-width: 480px; margin-left: auto; margin-right: auto; }
+  .contact-methods {
+    display: flex; justify-content: center; gap: 1.5rem; flex-wrap: wrap;
+    margin-bottom: 3rem;
+  }
+  .contact-pill {
+    display: flex; align-items: center; gap: 0.6rem;
+    padding: 0.75rem 1.4rem; border-radius: 2rem;
+    border: 1px solid rgba(255,255,255,0.15);
+    font-size: 0.9rem; color: rgba(255,254,249,0.85);
+    text-decoration: none;
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .contact-pill:hover { border-color: var(--coral); color: #fff; }
+  .contact-pill-icon { font-size: 1rem; }
+
+  /* ── FOOTER ── */
+  footer {
+    text-align: center; padding: 1.5rem;
+    border-top: 1px solid var(--border);
+    font-size: 0.8rem; color: var(--muted);
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .fade-up { animation: fadeUp 0.7s ease forwards; }
+  .delay-1 { animation-delay: 0.1s; }
+  .delay-2 { animation-delay: 0.2s; }
+  .delay-3 { animation-delay: 0.35s; }
+  .delay-4 { animation-delay: 0.5s; }
+
+  /* ── MOBILE ── */
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    section { padding: 4rem 1.5rem; }
+    .hero { grid-template-columns: 1fr; }
+    .hero-left { padding: 3rem 1.5rem; }
+    .hero-right { min-height: 300px; }
+    #about { grid-template-columns: 1fr; gap: 3rem; }
+    .consulting-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ── NAV ── -->
+<nav>
+  <div class="nav-logo">see<span>.</span>kibet</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#consulting">Consulting</a></li>
+    <li><a href="#blog">Writing</a></li>
+  </ul>
+  <a class="nav-cta" href="#contact">Let's Talk</a>
+</nav>
+
+<!-- ── HERO ── -->
+<section class="hero" id="home">
+  <div class="hero-left">
+    <div class="hero-tags fade-up">
+      <span class="tag tag-coral">Financial Economist</span>
+      <span class="tag tag-teal">AI Expert</span>
+      <span class="tag tag-indigo">Product Manager</span>
+    </div>
+    <h1 class="fade-up delay-1">
+      Where <em>Finance</em><br />
+      meets <em>Intelligence</em>
+    </h1>
+    <p class="hero-sub fade-up delay-2">
+      I decode complex financial systems, build AI-powered products,
+      and turn data into strategy — for markets, institutions, and the future of economic decision-making.
+    </p>
+    <div class="hero-btns fade-up delay-3">
+      <a class="btn-primary" href="#projects">View Projects →</a>
+      <a class="btn-secondary" href="#consulting">Consulting</a>
+    </div>
+    <div class="hero-stats fade-up delay-4">
+      <div>
+        <div class="stat-num">3<span>+</span></div>
+        <div class="stat-label">Years Experience</div>
+      </div>
+      <div>
+        <div class="stat-num">30<span>+</span></div>
+        <div class="stat-label">Projects Delivered</div>
+      </div>
+      <div>
+        <div class="stat-num">3</div>
+        <div class="stat-label">Core Domains</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-art">
+      <div class="circle-1"></div>
+      <div class="circle-2"></div>
+      <div class="circle-3"></div>
+    </div>
+    <div class="hero-card">
+      <div class="hero-card-label">Current Focus</div>
+      <div class="hero-card-quote">
+        "Building AI tools that make financial insight accessible, actionable, and equitable."
+      </div>
+      <div class="hero-card-attr">— On the intersection of AI & Economic Policy</div>
+    </div>
+  </div>
+</section>
+
+<!-- ── ABOUT ── -->
+<section id="about">
+  <div class="about-text">
+    <div class="section-label">About Me</div>
+    <h2 class="section-title">A thinker at the edge of three worlds</h2>
+    <p>I'm a financial economist with deep roots in economic modelling, market analysis, and policy research — and an equally deep passion for the transformative potential of artificial intelligence.</p>
+    <p>As a product manager, I bridge the gap between rigorous analysis and real-world execution — translating complex models into products that users and institutions actually use and trust.</p>
+    <p>I've worked across entrepreneurship support organizations, research institutions, fintech startups, and advisory roles, always asking: <em>how can intelligence — artificial or human — help us make better economic decisions?</em></p>
+    <a class="btn-primary" href="#contact" style="display:inline-flex; margin-top:1.5rem;">Download CV →</a>
+  </div>
+  <div class="about-right">
+    <div class="about-highlight">
+      <div class="about-highlight-num">$2M+</div>
+      <div class="about-highlight-text">in financial assets analysed across modelling and advisory projects</div>
+    </div>
+    <div class="about-highlight">
+      <div class="about-highlight-num">12+</div>
+      <div class="about-highlight-text">AI/ML models built and shipped for financial applications</div>
+    </div>
+    <div class="about-highlight">
+      <div class="about-highlight-num">5+</div>
+      <div class="about-highlight-text">publications and policy papers on economics and technology</div>
+    </div>
+    <div class="about-highlight">
+      <div class="about-highlight-num">3</div>
+      <div class="about-highlight-text">continents of experience working with global teams and institutions</div>
+    </div>
+  </div>
+</section>
+
+<!-- ── SKILLS ── -->
+<section id="skills">
+  <div class="section-head">
+    <div class="section-label">Expertise</div>
+    <h2 class="section-title">Skills & Domains</h2>
+    <p class="section-sub">A rare blend of quantitative rigour, machine intelligence, and strategic product thinking.</p>
+  </div>
+  <div class="skills-grid">
+    <div class="skill-card">
+      <div class="skill-icon skill-icon-coral">📈</div>
+      <h3>Financial Economics</h3>
+      <p>Macro & micro modelling, monetary policy analysis, market design, and empirical research methods.</p>
+      <div class="skill-pills">
+        <span class="pill pill-coral">Econometrics</span>
+        <span class="pill pill-coral">Stata / R</span>
+        <span class="pill pill-coral">Time Series</span>
+        <span class="pill pill-coral">Market Design</span>
+        <span class="pill pill-coral">Policy Analysis</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon skill-icon-teal">🤖</div>
+      <h3>Artificial Intelligence</h3>
+      <p>Machine learning for financial forecasting, NLP for economic text data, LLM integration and agent design.</p>
+      <div class="skill-pills">
+        <span class="pill pill-teal">Python / PyTorch</span>
+        <span class="pill pill-teal">LLMs & RAG</span>
+        <span class="pill pill-teal">NLP</span>
+        <span class="pill pill-teal">ML Forecasting</span>
+        <span class="pill pill-teal">AI Strategy</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon skill-icon-amber">🧩</div>
+      <h3>Product Management</h3>
+      <p>End-to-end product lifecycle, roadmapping, user research, and cross-functional team leadership in data-driven environments.</p>
+      <div class="skill-pills">
+        <span class="pill pill-amber">Roadmapping</span>
+        <span class="pill pill-amber">User Research</span>
+        <span class="pill pill-amber">Agile / Scrum</span>
+        <span class="pill pill-amber">OKRs</span>
+        <span class="pill pill-amber">Data Products</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon skill-icon-indigo">📊</div>
+      <h3>Data & Quantitative Analysis</h3>
+      <p>From raw financial datasets to compelling insights — SQL, Python pipelines, dashboards, and statistical inference.</p>
+      <div class="skill-pills">
+        <span class="pill pill-indigo">SQL</span>
+        <span class="pill pill-indigo">Pandas / Polars</span>
+        <span class="pill pill-indigo">Tableau / Power BI</span>
+        <span class="pill pill-indigo">A/B Testing</span>
+        <span class="pill pill-indigo">Causal Inference</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── EXPERIENCE ── -->
+<section id="experience">
+  <div class="section-head">
+    <div class="section-label">Career</div>
+    <h2 class="section-title">Work Experience</h2>
+    <p class="section-sub">A journey through research, technology, and strategy.</p>
+  </div>
+  <div class="timeline">
+    <div class="timeline-item">
+      <div class="timeline-period">2022 — Present</div>
+      <div class="timeline-role">Senior AI Product Manager</div>
+      <div class="timeline-org">Fintech Company / Research Lab</div>
+      <p class="timeline-desc">Leading the development of AI-powered financial analytics products. Defined product strategy, managed cross-functional teams of engineers and economists, and shipped ML forecasting tools used by institutional clients.</p>
+      <div class="timeline-tags">
+        <span class="pill pill-teal">AI Products</span>
+        <span class="pill pill-amber">Team Leadership</span>
+        <span class="pill pill-coral">ML Forecasting</span>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-period">2019 — 2022</div>
+      <div class="timeline-role">Financial Economist & Research Analyst</div>
+      <div class="timeline-org">Policy Institute / Think Tank</div>
+      <p class="timeline-desc">Conducted empirical research on monetary policy, authored policy papers, and built econometric models informing national economic decisions. Collaborated with central banks and international institutions.</p>
+      <div class="timeline-tags">
+        <span class="pill pill-indigo">Policy Research</span>
+        <span class="pill pill-coral">Econometrics</span>
+        <span class="pill pill-teal">Publication</span>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-period">2017 — 2019</div>
+      <div class="timeline-role">Data Scientist — Finance</div>
+      <div class="timeline-org">Investment Bank / Asset Manager</div>
+      <p class="timeline-desc">Built quantitative models for portfolio risk management and return forecasting. Applied ML techniques to high-frequency financial data and developed internal analytics dashboards for trading desks.</p>
+      <div class="timeline-tags">
+        <span class="pill pill-amber">Quant Finance</span>
+        <span class="pill pill-teal">Python / R</span>
+        <span class="pill pill-indigo">Risk Modelling</span>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-period">2015 — 2017</div>
+      <div class="timeline-role">Graduate Researcher</div>
+      <div class="timeline-org">University Economics Department</div>
+      <p class="timeline-desc">Pursued postgraduate research in development economics and behavioural finance. Thesis on AI-assisted economic forecasting in emerging markets.</p>
+      <div class="timeline-tags">
+        <span class="pill pill-coral">Research</span>
+        <span class="pill pill-indigo">Development Economics</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── PROJECTS ── -->
+<section id="projects">
+  <div class="section-head">
+    <div class="section-label">Portfolio</div>
+    <h2 class="section-title">Selected Projects</h2>
+    <p class="section-sub" style="color:rgba(255,255,255,0.6)">Work at the intersection of data, AI, and economic insight.</p>
+  </div>
+  <div class="projects-grid">
+    <a class="project-card" href="#">
+      <div class="project-badge badge-coral">AI · Economics</div>
+      <h3>Macro Forecast Engine</h3>
+      <p>An LSTM-based macroeconomic forecasting tool trained on 40 years of cross-country data, providing real-time GDP, inflation, and unemployment projections.</p>
+      <div class="project-link">View case study →</div>
+    </a>
+    <a class="project-card" href="#">
+      <div class="project-badge badge-teal">Product · Fintech</div>
+      <h3>FiSight — Financial Intelligence Platform</h3>
+      <p>Led end-to-end product development of a B2B analytics platform that surfaces AI-driven credit risk signals for emerging market lenders.</p>
+      <div class="project-link">View case study →</div>
+    </a>
+    <a class="project-card" href="#">
+      <div class="project-badge badge-amber">Research · Policy</div>
+      <h3>AI Readiness Index for African Economies</h3>
+      <p>Co-authored a composite index measuring AI adoption capacity across 28 African nations, published and cited by AU Commission reports.</p>
+      <div class="project-link">Read paper →</div>
+    </a>
+    <a class="project-card" href="#">
+      <div class="project-badge badge-coral">NLP · Finance</div>
+      <h3>Central Bank Sentiment Analyser</h3>
+      <p>Fine-tuned a transformer model on central bank communications to extract forward guidance signals and correlate with bond market movements.</p>
+      <div class="project-link">View on GitHub →</div>
+    </a>
+    <a class="project-card" href="#">
+      <div class="project-badge badge-teal">Product · AI</div>
+      <h3>EconAssist — LLM for Economic Research</h3>
+      <p>Designed and shipped a RAG-powered research assistant that helps economists query large datasets and academic literature in natural language.</p>
+      <div class="project-link">View demo →</div>
+    </a>
+    <a class="project-card" href="#">
+      <div class="project-badge badge-amber">Consulting · Strategy</div>
+      <h3>AI Strategy for a Central Bank</h3>
+      <p>Developed a 3-year AI adoption roadmap for a national central bank, covering data infrastructure, use cases, governance, and talent strategy.</p>
+      <div class="project-link">Read summary →</div>
+    </a>
+  </div>
+</section>
+
+<!-- ── CONSULTING ── -->
+<section id="consulting">
+  <div class="section-head">
+    <div class="section-label">Services</div>
+    <h2 class="section-title">Consulting & Advisory</h2>
+    <p class="section-sub">I work with organisations, governments, and startups that need rigorous economic thinking fused with AI capability.</p>
+  </div>
+  <div class="consulting-grid">
+    <div class="consulting-services">
+      <div class="service-item">
+        <div class="service-dot" style="background:var(--coral)"></div>
+        <div>
+          <h4>AI Strategy & Roadmapping</h4>
+          <p>Defining how institutions integrate AI into their operations, products, and decision-making — from proof-of-concept to production.</p>
+        </div>
+      </div>
+      <div class="service-item">
+        <div class="service-dot" style="background:var(--teal)"></div>
+        <div>
+          <h4>Economic Modelling & Forecasting</h4>
+          <p>Bespoke econometric models, scenario analysis, and forecasting systems for financial institutions and policy bodies.</p>
+        </div>
+      </div>
+      <div class="service-item">
+        <div class="service-dot" style="background:var(--amber)"></div>
+        <div>
+          <h4>Data Product Development</h4>
+          <p>End-to-end design and delivery of data-intensive products — from architecture to user experience, with embedded economic logic.</p>
+        </div>
+      </div>
+      <div class="service-item">
+        <div class="service-dot" style="background:var(--indigo)"></div>
+        <div>
+          <h4>Research & Policy Advisory</h4>
+          <p>Policy analysis, white papers, and advisory support for governments, NGOs, and multilateral institutions on economics and AI governance.</p>
+        </div>
+      </div>
+    </div>
+    <div class="consulting-cta">
+      <div class="section-label" style="color:var(--coral)">Ready to collaborate?</div>
+      <h3>Let's solve a complex problem together.</h3>
+      <p>Whether you're a startup building a financial AI product, or an institution navigating economic uncertainty — I bring both the analytical depth and the product craft to move fast and think clearly.</p>
+      <a class="btn-primary" href="#contact" style="background:var(--coral); align-self:flex-start;">Start a Conversation →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ── BLOG ── -->
+<section id="blog">
+  <div class="section-head">
+    <div class="section-label">Thinking</div>
+    <h2 class="section-title">Writing & Research</h2>
+    <p class="section-sub">Essays, papers, and notes on economics, AI, and the future of decision-making.</p>
+  </div>
+  <div class="blog-grid">
+    <a class="blog-card" href="#">
+      <div class="blog-card-top" style="background:var(--coral)"></div>
+      <div class="blog-body">
+        <div class="blog-meta">AI · Policy — Jan 2025</div>
+        <h3>Why Central Banks Should Care About Large Language Models</h3>
+        <p>Exploring how LLMs are reshaping economic communication, forward guidance, and the next generation of monetary policy analysis.</p>
+        <div class="blog-readmore">Read essay →</div>
+      </div>
+    </a>
+    <a class="blog-card" href="#">
+      <div class="blog-card-top" style="background:var(--teal)"></div>
+      <div class="blog-body">
+        <div class="blog-meta">Economics · Research — Oct 2024</div>
+        <h3>The Productivity Paradox of AI in Emerging Markets</h3>
+        <p>Why the economic gains from AI adoption are unevenly distributed — and what that means for development policy in Africa and Asia.</p>
+        <div class="blog-readmore">Read essay →</div>
+      </div>
+    </a>
+    <a class="blog-card" href="#">
+      <div class="blog-card-top" style="background:var(--amber)"></div>
+      <div class="blog-body">
+        <div class="blog-meta">Product · AI — Aug 2024</div>
+        <h3>Building Financial AI Products That Economists Actually Trust</h3>
+        <p>A practitioner's guide to bridging the credibility gap between machine learning outputs and economic expertise in product design.</p>
+        <div class="blog-readmore">Read essay →</div>
+      </div>
+    </a>
+  </div>
+</section>
+
+<!-- ── CONTACT ── -->
+<section id="contact">
+  <div class="section-label">Get in Touch</div>
+  <h2 class="section-title">Let's work together</h2>
+  <p class="contact-sub">Open to consulting engagements, speaking invitations, research collaborations, and interesting conversations.</p>
+  <div class="contact-methods">
+    <a class="contact-pill" href="mailto:your@email.com">
+      <span class="contact-pill-icon">✉️</span> your@email.com
+    </a>
+    <a class="contact-pill" href="https://linkedin.com/in/yourprofile" target="_blank">
+      <span class="contact-pill-icon">💼</span> LinkedIn
+    </a>
+    <a class="contact-pill" href="https://github.com/yourusername" target="_blank">
+      <span class="contact-pill-icon">🐙</span> GitHub
+    </a>
+    <a class="contact-pill" href="https://twitter.com/yourhandle" target="_blank">
+      <span class="contact-pill-icon">🐦</span> Twitter / X
+    </a>
+  </div>
+  <a class="btn-primary" href="mailto:your@email.com" style="font-size:1rem; padding:1rem 2.5rem; border-radius:0.5rem;">
+    Send me an email →
+  </a>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <p>© 2025 Your Name · Built with intention · Hosted on GitHub Pages</p>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.opacity = '1';
+        e.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.skill-card, .project-card, .blog-card, .service-item, .timeline-item').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(20px)';
+    el.style.transition = 'opacity 0.55s ease, transform 0.55s ease';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
